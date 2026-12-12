@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برای النا</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root{--pink:#ff8fab;--rose:#ff4d79;--soft:#ffd6e0;--glass:rgba(255,255,255,.09);--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Vazirmatn,Tahoma,sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;
+  background:linear-gradient(135deg,#140726,#3b1147,#7a2257,#b23a6f,#3b1147);background-size:400% 400%;animation:bg 18s ease infinite}
+@keyframes bg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* آسمون */
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
+.moon{position:fixed;top:40px;left:40px;width:70px;height:70px;border-radius:50%;box-shadow:-14px 10px 0 0 #ffe9c7;
+  transform:rotate(-20deg);filter:drop-shadow(0 0 18px rgba(255,233,199,.6));z-index:0;pointer-events:none}
+
+/* قلب‌های شناور */
+.fh{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear forwards}
+.fh svg{width:100%;height:100%;fill:currentColor}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+
+/* پاکت نامه */
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;transition:opacity .8s}
+#intro.hide{opacity:0;pointer-events:none}
+.intro-text{font-size:1.3rem;color:var(--soft);text-align:center}
+.envelope{position:relative;width:260px;height:170px;background:#ffc2d1;border-radius:8px;cursor:pointer;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.letter{position:absolute;left:15px;right:15px;top:10px;height:150px;background:#fff8fa;border-radius:6px;z-index:1;
+  color:#b23a6f;display:flex;align-items:flex-start;justify-content:center;padding-top:18px;font-weight:800;font-size:1.2rem;transition:transform .8s .4s}
+.pocket{position:absolute;bottom:0;left:0;width:0;height:0;z-index:2;
+  border-left:130px solid #ffb3c6;border-right:130px solid #ffa3ba;border-top:85px solid transparent;border-bottom:85px solid #ffc8d6}
+.flap{position:absolute;top:0;left:0;width:0;height:0;z-index:3;border-left:130px solid transparent;border-right:130px solid transparent;
+  border-top:95px solid #ff8fab;transform-origin:top;transition:transform .6s}
+.seal{position:absolute;top:72px;left:50%;width:40px;height:40px;margin-left:-20px;z-index:4;color:#d6336c;transition:opacity .3s}
+.seal svg{width:100%;height:100%;fill:currentColor}
+.envelope.open{animation:none}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .seal{opacity:0}
+.envelope.open .letter{transform:translateY(-95px)}
+.tap{font-size:.95rem;color:rgba(255,255,255,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+
+/* محتوای اصلی */
+.wrap{position:relative;z-index:2;max-width:580px;margin:0 auto;padding:70px 20px 100px;display:none}
+.hero{text-align:center;margin-bottom:34px}
+.hero small{display:block;color:var(--soft);opacity:.85;font-size:1rem;margin-bottom:4px}
+.grad{background:linear-gradient(90deg,#ffd6e0,#ff8fab,#ffd6e0);background-size:200%;-webkit-background-clip:text;background-clip:text;
+  color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.hero h1{font-size:3.6rem;font-weight:800;line-height:1.4}
+#typed{min-height:8.5em;line-height:2.1;font-size:1.08rem;color:#ffe5ec;text-align:center}
+.cursor{display:inline-block;width:2px;height:1.1em;background:var(--pink);vertical-align:middle;margin-right:2px;animation:pulse 1s infinite}
+
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.section-title{font-size:1.2rem;color:var(--soft);margin:36px 0 16px;text-align:center;font-weight:700}
+.card{padding:18px 20px;margin-bottom:14px;cursor:pointer;transition:transform .25s,background .25s}
+.card:hover{transform:translateY(-3px);background:rgba(255,255,255,.13)}
+.card-head{display:flex;align-items:center;gap:14px}
+.icon{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--rose));
+  box-shadow:0 6px 16px rgba(255,77,121,.4)}
+.icon svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{flex:1;font-size:1.05rem;font-weight:700}
+.chev{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;opacity:.7;transition:transform .3s}
+.card.open .chev{transform:rotate(180deg)}
+.card p{max-height:0;overflow:hidden;opacity:0;line-height:2.1;color:#ffe5ec;transition:max-height .5s,opacity .5s,margin .5s}
+.card.open p{max-height:500px;opacity:1;margin-top:14px}
+
+.promises{padding:22px}
+.promises li{list-style:none;display:flex;gap:12px;align-items:flex-start;margin:10px 0;line-height:1.9}
+.promises li svg{flex:none;width:22px;height:22px;margin-top:4px;stroke:var(--pink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+.ask{text-align:center;margin-top:44px;padding:32px 20px}
+.ask h2{font-size:1.7rem;margin-bottom:26px}
+.ask h2 span{color:var(--pink)}
+.btns{display:flex;justify-content:center;gap:18px;min-height:70px;align-items:center}
+button{font-family:inherit;font-size:1.1rem;font-weight:700;border:none;border-radius:40px;padding:13px 38px;cursor:pointer;transition:transform .3s}
+#yes{background:linear-gradient(135deg,var(--pink),var(--rose));color:#fff;box-shadow:0 8px 25px rgba(255,77,121,.5)}
+#no{background:rgba(255,255,255,.15);color:#fff;border:1px solid var(--line);z-index:30;transition:left .25s,top .25s}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:none}
+
+/* صفحه‌ی آخر */
+#final{position:relative;z-index:2;display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 20px}
+.big-heart{width:130px;height:130px;color:var(--rose);filter:drop-shadow(0 0 30px rgba(255,77,121,.7));animation:beat 1.2s infinite}
+.big-heart svg{width:100%;height:100%;fill:currentColor}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+#final h2{font-size:2.3rem;font-weight:800;margin:24px 0 14px}
+#final p{line-height:2.3;font-size:1.12rem;color:#ffe5ec;max-width:420px}
+.gn{margin-top:26px;padding:16px 24px;font-size:1.05rem;color:#ffe9c7;line-height:2}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div class="moon"></div>
+
+<!-- پاکت نامه -->
+<div id="intro">
+  <div class="intro-text">یه نامه برات دارم...</div>
+  <div class="envelope" id="env">
+    <div class="letter">برای <span class="name"></span></div>
+    <div class="pocket"></div>
+    <div class="flap"></div>
+    <div class="seal"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+  </div>
+  <div class="tap">روی نامه بزن</div>
+</div>
+
+<!-- محتوای اصلی -->
+<div class="wrap" id="main">
+  <div class="hero">
+    <small>یه نامه برای</small>
+    <h1 class="grad name"></h1>
+  </div>
+  <div id="typed"></div>
+
+  <div class="section-title reveal">حرف‌هایی که باید بهت می‌گفتم</div>
+
+  <div class="card glass reveal">
+    <div class="card-head">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <h3>سین زدن و جواب ندادن</h3>
+      <svg class="chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <p>وقتی پیامت رو دیدم و جواب ندادم، حتماً حس کردی برام مهم نیستی. ولی واقعیت اینه که تو مهم‌ترین آدم زندگیمی. از این به بعد حتی اگه سرم خیلی شلوغ باشه، حداقل یه کلمه می‌نویسم که بدونی حواسم بهت هست.</p>
+  </div>
+
+  <div class="card glass reveal">
+    <div class="card-head">
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+      <h3>بی‌ادبی‌های کوچیکم</h3>
+      <svg class="chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <p>بعضی وقتا یه چیزایی گفتم یا یه جوری رفتار کردم که نباید می‌کردم. شاید به نظر خودم کوچیک بوده، ولی دل تو رو رنجونده و همین کافیه که از ته دلم بگم ببخشید. تو لیاقت مهربونی داری، نه تلخی.</p>
+  </div>
+
+  <div class="card glass reveal">
+    <div class="card-head">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
+      <h3>شب بخیری که یادم رفت</h3>
+      <svg class="chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <p>دیشب خوابم برد و بهت شب بخیر نگفتم... می‌دونم منتظر بودی و اون یه جمله‌ی کوچیک برات خیلی معنی داره. قول می‌دم دیگه هیچ شبی بدون شب بخیر گفتن به تو نخوابم.</p>
+  </div>
+
+  <div class="section-title reveal">قول‌هایی که بهت می‌دم</div>
+  <ul class="promises glass reveal">
+    <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>پیامت رو بی‌جواب نمی‌ذارم، حتی با یه کلمه.</li>
+    <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>مراقب حرف زدنم هستم، چون دلت برام مهمه.</li>
+    <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>هیچ شبی بدون شب بخیر گفتن به تو نمی‌خوابم.</li>
+    <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>چیزای کوچیکی که برات مهمن، برای منم مهم می‌شن.</li>
+  </ul>
+
+  <div class="ask glass reveal">
+    <h2>منو می‌بخشی <span class="name"></span>؟</h2>
+    <div class="btns">
+      <button id="yes">آره</button>
+      <button id="no">نه</button>
+    </div>
+  </div>
+</div>
+
+<!-- صفحه‌ی آخر -->
+<div id="final">
+  <div class="big-heart"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+  <h2 class="grad">مرسی که هستی <span class="name"></span></h2>
+  <p>تو بهترین اتفاق زندگیمی.<br>قول می‌دم بیشتر از قبل حواسم بهت باشه.<br>خیلی خیلی دوستت دارم.</p>
+  <div class="gn glass">و اینم شب بخیری که بهت بدهکار بودم:<br>شب بخیر <span class="name"></span>ی قشنگم</div>
+</div>
+
+<script>
+const NAME = "النا";
+document.querySelectorAll(".name").forEach(el => el.textContent = NAME);
+
+// ستاره‌ها
+const sky = document.getElementById("sky");
+for (let i = 0; i < 90; i++) {
+  const s = document.createElement("div");
+  s.className = "star";
+  const z = Math.random() * 2 + 1;
+  s.style.width = s.style.height = z + "px";
+  s.style.left = Math.random() * 100 + "%";
+  s.style.top = Math.random() * 100 + "%";
+  s.style.animationDelay = Math.random() * 3 + "s";
+  sky.appendChild(s);
+}
+
+// قلب‌های شناور
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+const colors = ["#ff4d79", "#ff8fab", "#ffb3c6", "#ff758f", "#ffd6e0"];
+function heart() {
+  const h = document.createElement("div");
+  h.className = "fh";
+  const size = 14 + Math.random() * 22;
+  h.style.width = h.style.height = size + "px";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.color = colors[Math.floor(Math.random() * colors.length)];
+  h.style.animationDuration = 6 + Math.random() * 6 + "s";
+  h.innerHTML = HEART;
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 12500);
+}
+setInterval(heart, 700);
+
+// متن تایپی
+const lines = [
+  "می‌دونم ازم دلخوری و حق هم داری.",
+  "تو دلت نازکه و چیزای کوچیک برات مهمن،",
+  "و راستش همین یکی از قشنگ‌ترین چیزای توئه.",
+  "این صفحه رو فقط برای تو ساختم..."
+];
+const typed = document.getElementById("typed");
+const done = [];
+let li = 0, ci = 0;
+function type() {
+  if (li >= lines.length) return;
+  done[li] = lines[li].slice(0, ci);
+  typed.innerHTML = done.join("<br>") + '<span class="cursor"></span>';
+  if (ci < lines[li].length) { ci++; setTimeout(type, 45); }
+  else { li++; ci = 0; setTimeout(type, 450); }
+}
+
+// نمایش بخش‌ها هنگام اسکرول
+function observe() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("show"); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+}
+
+// باز کردن نامه
+const env = document.getElementById("env");
+env.addEventListener("click", () => {
+  env.classList.add("open");
+  setTimeout(() => {
+    document.getElementById("intro").classList.add("hide");
+    document.getElementById("main").style.display = "block";
+    type();
+    observe();
+  }, 1600);
+}, { once: true });
+
+// کارت‌ها
+document.querySelectorAll(".card").forEach(c => c.addEventListener("click", () => c.classList.toggle("open")));
+
+// دکمه‌ها
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const noTexts = ["نه", "مطمئنی؟", "یه بار دیگه فکر کن", "دلت میاد؟", "خواهش می‌کنم", "قول می‌دم جبران کنم"];
+let count = 0;
+function moveNo(e) {
+  e.preventDefault();
+  if (no.parentElement !== document.body) {
+    const r = no.getBoundingClientRect();
+    document.body.appendChild(no);
+    no.style.position = "fixed";
+    no.style.left = r.left + "px";
+    no.style.top = r.top + "px";
+  }
+  count++;
+  no.textContent = noTexts[Math.min(count, noTexts.length - 1)];
+  requestAnimationFrame(() => {
+    no.style.left = Math.random() * (window.innerWidth - no.offsetWidth - 20) + 10 + "px";
+    no.style.top = Math.random() * (window.innerHeight - no.offsetHeight - 20) + 10 + "px";
+  });
+  yes.style.transform = `scale(${1 + count * 0.15})`;
+}
+no.addEventListener("mouseover", moveNo);
+no.addEventListener("click", moveNo);
+no.addEventListener("touchstart", moveNo, { passive: false });
+
+yes.addEventListener("click", () => {
+  document.getElementById("main").style.display = "none";
+  no.style.display = "none";
+  document.getElementById("final").style.display = "flex";
+  window.scrollTo(0, 0);
+  for (let i = 0; i < 70; i++) setTimeout(heart, i * 40);
+});
+</script>
+</body>
+</html>
